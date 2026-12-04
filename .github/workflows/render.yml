@@ -1,0 +1,22 @@
+name: Render Viral Short
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download voice from Google Drive
+        run: |
+          mkdir -p public
+          curl -L "https://drive.google.com/uc?export=download&id=1Wwdhfy_fZBGr7hb0nDm5g8jRc-nUoBiU" -o public/voice.mp3
+      - run: npm install
+      - run: npx remotion render src/index.ts BitcoinStory out/final-short.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-short-video
+          path: out/final-short.mp4
